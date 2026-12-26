@@ -132,6 +132,7 @@
     overflow: hidden;
     background: var(--sms-fond);
     color: var(--sms-texte);
+    border-radius: var(--sms-arrondi-ecran, 16px);
     margin: 0;
     padding: 0;
 }
