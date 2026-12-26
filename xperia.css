@@ -1,0 +1,516 @@
+/* =========================================
+   XPERIA — ANDROID MESSAGES
+   ========================================= */
+
+.sms-xperia {
+    --sms-coque: #252525;
+    --sms-fond: #151515;
+    --sms-barre: #202020;
+    --sms-envoye: #b9bddb;
+    --sms-recu: #202020;
+    --sms-texte-envoye: #151515;
+    --sms-texte-recu: #dddddd;
+    --sms-texte: #dddddd;
+    --sms-accent: #b9bddb;
+    --sms-date: #bcbcbc;
+    --sms-bordure-envoye: transparent;
+    --sms-bordure-recu: transparent;
+
+    position: relative;
+    isolation: isolate;
+    width: 280px;
+    height: 610px;
+    margin: 20px auto;
+    background: var(--sms-coque);
+    border: 3px solid #777777;
+    border-radius: 32px;
+    box-shadow:
+        inset 0 0 0 2px #454545,
+        inset 0 0 0 7px #080808,
+        0 0 0 1px #333333;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: normal;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--sms-texte);
+}
+
+.sms-xperia,
+.sms-xperia * {
+    box-sizing: border-box;
+}
+
+/* COMPATIBILITÉ FORUMACTIF */
+
+.sms-xperia > br,
+.sms-xperia-ecran > br,
+.sms-xperia-status > br,
+.sms-xperia-reseau > br,
+.sms-xperia-header > br,
+.sms-xperia-contact > br,
+.sms-xperia-actions > br,
+.sms-xperia-conversation > br,
+.sms-xperia-footer > br,
+.sms-xperia-saisie > br,
+.sms-xperia-navigation > br,
+.sms-xperia-envoyer > br {
+    display: none !important;
+}
+
+/* CAMÉRA AVANT */
+
+.sms-xperia::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 36%;
+    width: 7px;
+    height: 7px;
+    background: radial-gradient(
+        circle at 35% 35%,
+        #72949e 0%,
+        #263b43 20%,
+        #101719 55%,
+        #080808 100%
+    );
+    border: 1px solid #252525;
+    border-radius: 50%;
+}
+
+/* HAUT-PARLEUR SUPÉRIEUR */
+
+.sms-xperia::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        #101010 0px,
+        #101010 2px,
+        #454545 2px,
+        #454545 3px
+    );
+    border-radius: 5px;
+}
+
+/* HAUT-PARLEUR INFÉRIEUR */
+
+.sms-xperia-speaker {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 155px;
+    height: 3px;
+    background: repeating-linear-gradient(
+        90deg,
+        #101010 0px,
+        #101010 2px,
+        #454545 2px,
+        #454545 3px
+    );
+    border-radius: 4px;
+}
+
+/* ÉCRAN */
+
+.sms-xperia-ecran {
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 13px;
+    right: 13px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--sms-fond);
+    color: var(--sms-texte);
+    margin: 0;
+    padding: 0;
+}
+
+/* BARRE D'ÉTAT */
+
+.sms-xperia-status {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    height: 22px;
+    padding: 3px 6px;
+    margin: 0;
+    background: var(--sms-barre);
+    font-size: 10px;
+    line-height: 12px;
+}
+
+.sms-xperia-heure {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sms-xperia-reseau {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+}
+
+/* WI-FI ET RÉSEAU MOBILE */
+
+.sms-xperia-wifi {
+    width: 11px;
+    height: 9px;
+    background: currentColor;
+    clip-path: polygon(
+        0 20%,
+        25% 0,
+        75% 0,
+        100% 20%,
+        50% 100%
+    );
+}
+
+.sms-xperia-signal {
+    width: 9px;
+    height: 9px;
+    background: currentColor;
+    clip-path: polygon(
+        0 100%,
+        100% 0,
+        100% 100%
+    );
+}
+
+/* BATTERIE PERSONNALISABLE */
+
+.sms-xperia-batterie {
+    --batterie: 53%;
+    --batterie-couleur: #dddddd;
+
+    position: relative;
+    display: block;
+    width: 7px;
+    height: 11px;
+    padding: 1px;
+    margin: 0 1px;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+}
+
+.sms-xperia-batterie::before {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 1px;
+    right: 1px;
+    height: clamp(
+        0px,
+        calc((100% - 2px) * var(--batterie) / 100%),
+        calc(100% - 2px)
+    );
+    background: var(--batterie-couleur);
+}
+
+.sms-xperia-batterie::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 1px;
+    right: 1px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px 1px 0 0;
+}
+
+.sms-xperia-pourcentage {
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* EN-TÊTE DU CONTACT */
+
+.sms-xperia-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 5px 9px;
+    margin: 0;
+    background: var(--sms-barre);
+}
+
+.sms-xperia-contact {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.sms-xperia-avatar {
+    display: block;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border: 0;
+    border-radius: 50%;
+    margin: 0;
+    padding: 0;
+}
+
+.sms-xperia-nom {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 16px;
+}
+
+.sms-xperia-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+/* ICÔNES */
+
+.sms-xperia .material-icons {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: 'Material Icons' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    color: inherit;
+}
+
+/* CONVERSATION */
+
+.sms-xperia-conversation {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-end;
+    min-height: 0;
+    gap: 11px;
+    padding: 12px 10px;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--sms-fond);
+    border-radius: 18px 18px 0 0;
+    scrollbar-width: thin;
+    scrollbar-color: #555555 transparent;
+}
+
+/* DATE ET HEURE */
+
+.sms-xperia-date {
+    flex-shrink: 0;
+    align-self: center;
+    width: 100%;
+    padding: 6px 0;
+    margin: 0;
+    color: var(--sms-date);
+    font-size: 10px;
+    line-height: 14px;
+    text-align: center;
+}
+
+/* BULLES DE CONVERSATION */
+
+.sms-xperia-message {
+    --bulle-fond: var(--sms-envoye);
+    --bulle-texte: var(--sms-texte-envoye);
+    --bulle-bordure: var(--sms-bordure-envoye);
+
+    position: relative;
+    isolation: isolate;
+    flex-shrink: 0;
+    align-self: flex-end;
+    width: fit-content;
+    max-width: 84%;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 11px;
+    background: var(--bulle-fond);
+    border: 1px solid var(--bulle-bordure);
+    border-radius: 13px;
+    color: var(--bulle-texte);
+    font-size: 12px;
+    line-height: 17px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* POINTE DES MESSAGES ENVOYÉS */
+
+.sms-xperia-message::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -1px;
+    right: -5px;
+    width: 14px;
+    height: 13px;
+    background: var(--bulle-fond);
+    clip-path: polygon(
+        0 0,
+        60% 0,
+        70% 50%,
+        100% 100%,
+        35% 85%,
+        0 85%
+    );
+}
+
+/* MESSAGES REÇUS */
+
+.sms-xperia-message.sms-xperia-recu {
+    --bulle-fond: var(--sms-recu);
+    --bulle-texte: var(--sms-texte-recu);
+    --bulle-bordure: var(--sms-bordure-recu);
+
+    align-self: flex-start;
+}
+
+.sms-xperia-message.sms-xperia-recu::after {
+    right: auto;
+    left: -5px;
+    transform: scaleX(-1);
+}
+
+/* IMAGES DANS LES MESSAGES */
+
+.sms-xperia-message img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 3px auto;
+    border-radius: 8px;
+}
+
+/* BARRE DE SAISIE */
+
+.sms-xperia-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 48px;
+    padding: 5px;
+    margin: 0;
+    background: var(--sms-fond);
+}
+
+.sms-xperia-saisie {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    height: 35px;
+    padding: 6px 9px;
+    margin: 0;
+    background: var(--sms-barre);
+    border-radius: 25px;
+    color: var(--sms-texte);
+}
+
+.sms-xperia-placeholder {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+/* BOUTON ENVOYER */
+
+.sms-xperia-envoyer {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    margin: 0;
+    background: var(--sms-accent);
+    border-radius: 50%;
+    color: var(--sms-texte-envoye);
+    font-size: 6px;
+    line-height: 7px;
+}
+
+.sms-xperia-envoyer .material-icons {
+    font-size: 17px;
+}
+
+/* NAVIGATION ANDROID */
+
+.sms-xperia-navigation {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    height: 30px;
+    padding: 0 15px;
+    margin: 0;
+    background: var(--sms-fond);
+    color: #aaaaaa;
+}
+
+/* RETOUR */
+
+.sms-xperia-nav-retour {
+    width: 10px;
+    height: 11px;
+    background: currentColor;
+    clip-path: polygon(
+        0 50%,
+        100% 0,
+        100% 100%
+    );
+}
+
+/* ACCUEIL */
+
+.sms-xperia-nav-home {
+    width: 11px;
+    height: 11px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* APPLICATIONS RÉCENTES */
+
+.sms-xperia-nav-apps {
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    border-radius: 1px;
+}
